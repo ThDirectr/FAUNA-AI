@@ -204,7 +204,7 @@ with st.sidebar:
 
     **Input resolution:** 224 × 224
 
-    **Reported test accuracy:** 88.98%
+    **Reported test accuracy:** 93.33%
     """)
 
     st.divider()
@@ -246,7 +246,7 @@ m1, m2, m3 = st.columns(3)
 
 metrics = [
     (m1, "ANIMAL CLASSES", "90"),
-    (m2, "TEST ACCURACY", "88.98%"),
+    (m2, "TEST ACCURACY", "93.33%"),
     (m3, "MODEL ARCHITECTURE", "ResNet18")
 ]
 
