@@ -21,8 +21,9 @@ st.set_page_config(
 )
 
 
+
 # ==========================================
-# CUSTOM CSS
+# CUSTOM CSS — LIGHT / DARK THEME SUPPORT
 # ==========================================
 
 st.markdown("""
@@ -34,18 +35,25 @@ st.markdown("""
         font-family: 'Inter', sans-serif;
     }
 
+    /* Main application */
+
     .stApp {
-        background-color: #0B1120;
+        background-color: var(--background-color);
+        color: var(--text-color);
     }
 
     header[data-testid="stHeader"] {
         background-color: transparent;
     }
 
+    /* Sidebar */
+
     [data-testid="stSidebar"] {
-        background-color: #111B2D;
-        border-right: 1px solid #25334A;
+        background-color: var(--secondary-background-color);
+        border-right: 1px solid var(--border-color, rgba(128,128,128,0.2));
     }
+
+    /* Hero section */
 
     .hero {
         padding: 28px 0 22px 0;
@@ -55,31 +63,35 @@ st.markdown("""
         font-size: 42px;
         font-weight: 800;
         letter-spacing: -1.5px;
-        color: #F1F5F9;
+        color: var(--text-color);
         margin-bottom: 5px;
     }
 
     .hero-subtitle {
         font-size: 15px;
-        color: #94A3B8;
+        color: var(--secondary-text-color);
     }
+
+    /* Section headings */
 
     .section-title {
         font-size: 19px;
         font-weight: 700;
-        color: #E2E8F0;
+        color: var(--text-color);
         margin-bottom: 12px;
     }
 
+    /* Metric cards */
+
     .metric-card {
-        background: #131F32;
-        border: 1px solid #25334A;
+        background: var(--secondary-background-color);
+        border: 1px solid var(--border-color, rgba(128,128,128,0.2));
         border-radius: 12px;
         padding: 17px;
     }
 
     .metric-label {
-        color: #94A3B8;
+        color: var(--secondary-text-color);
         font-size: 12px;
         font-weight: 600;
         text-transform: uppercase;
@@ -87,15 +99,17 @@ st.markdown("""
     }
 
     .metric-value {
-        color: #F1F5F9;
+        color: var(--text-color);
         font-size: 25px;
         font-weight: 800;
         margin-top: 5px;
     }
 
+    /* Main prediction card */
+
     .result-card {
-        background: linear-gradient(135deg, #172D49, #142238);
-        border: 1px solid #31547C;
+        background: var(--secondary-background-color);
+        border: 1px solid var(--primary-color);
         border-radius: 16px;
         padding: 24px;
         text-align: center;
@@ -103,7 +117,7 @@ st.markdown("""
     }
 
     .result-label {
-        color: #94BDEB;
+        color: var(--primary-color);
         font-size: 12px;
         text-transform: uppercase;
         letter-spacing: 1.5px;
@@ -111,37 +125,45 @@ st.markdown("""
     }
 
     .result-animal {
-        color: #FFFFFF;
+        color: var(--text-color);
         font-size: 31px;
         font-weight: 800;
         margin: 10px 0;
     }
 
     .result-confidence {
-        color: #72B7FF;
+        color: var(--primary-color);
         font-size: 35px;
         font-weight: 800;
     }
 
+    /* General information */
+
     .info-text {
-        color: #94A3B8;
+        color: var(--secondary-text-color);
         font-size: 13px;
         line-height: 1.7;
     }
 
+    /* Footer */
+
     .footer {
         text-align: center;
-        color: #64748B;
+        color: var(--secondary-text-color);
         font-size: 12px;
         padding: 30px 0 10px 0;
     }
 
+    /* Image uploader */
+
     div[data-testid="stFileUploader"] {
-        background: #131F32;
-        border: 1px dashed #3B526F;
+        background: var(--secondary-background-color);
+        border: 1px dashed var(--primary-color);
         border-radius: 12px;
         padding: 15px;
     }
+
+    /* Buttons */
 
     .stButton > button {
         border-radius: 9px;
@@ -149,17 +171,15 @@ st.markdown("""
         min-height: 45px;
     }
 
+    /* Progress bars */
+
     div[data-testid="stProgress"] > div {
-        background-color: #25334A;
+        background-color: var(--secondary-background-color);
     }
 
 </style>
 """, unsafe_allow_html=True)
 
-
-# ==========================================
-# SESSION STATE
-# ==========================================
 
 if "result" not in st.session_state:
     st.session_state.result = None
@@ -466,7 +486,7 @@ if uploaded_file:
 
                 with col2:
                     st.markdown(
-                        f"<div style='text-align:right;color:#72B7FF;"
+                        f"<div style='text-align:right;color:var(--primary-color);"
                         f"font-weight:700'>{probability*100:.2f}%</div>",
                         unsafe_allow_html=True
                     )
